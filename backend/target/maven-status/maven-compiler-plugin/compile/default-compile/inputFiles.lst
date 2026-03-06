@@ -1,0 +1,15 @@
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/dto/ScoutPayload.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/service/CleanScoreService.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/service/TimeWindowOptimizer.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/GreenChargeScoutApplication.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/entity/ScoutReading.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/config/DataSeeder.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/service/LocationStatsCache.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/service/UserScoringService.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/service/LocationRankingEngine.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/service/NotificationScheduler.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/service/SmartOutletService.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/service/ChargingEstimationService.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/repository/ScoutReadingRepository.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/controller/ScoutIngestionController.java
+/Users/arhanaraychaudhuri/greencharge-scout/backend/src/main/java/com/greencharge/scout/controller/ApiController.java

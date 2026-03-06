@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: greencharge-scout
+  datasource:
+    url: jdbc:h2:mem:greencharge;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+# CORS for frontend (React dev server)
+cors:
+  allowed-origins: http://localhost:5173,http://localhost:3000
+
+# Scooter/charging config (used by charging estimation)
+scooter:
+  battery-capacity-wh: 250
+  charger-power-w: 100
+  charging-efficiency: 0.9
+
+# Smart outlet threshold (0-1)
+smart-outlet:
+  solar-threshold: 0.4
+  wind-threshold: 0.35
+  override-for-demo: false

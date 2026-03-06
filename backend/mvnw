@@ -1,0 +1,40 @@
+#!/bin/sh
+# Maven Wrapper - run without installing Maven (downloads on first run)
+set -e
+BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
+WRAPPER_JAR="$BASE_DIR/.mvn/wrapper/maven-wrapper.jar"
+PROPS="$BASE_DIR/.mvn/wrapper/maven-wrapper.properties"
+
+# JAVA_HOME on macOS
+if [ -z "$JAVA_HOME" ] && [ -x "/usr/libexec/java_home" ]; then
+  export JAVA_HOME="$(/usr/libexec/java_home 2>/dev/null)" || true
+fi
+if [ -z "$JAVA_HOME" ]; then
+  echo "Error: JAVA_HOME is not set. Install JDK 17+ or set JAVA_HOME." >&2
+  exit 1
+fi
+
+# Download wrapper jar if missing
+if [ ! -r "$WRAPPER_JAR" ]; then
+  wrapperUrl="https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.3.2/maven-wrapper-3.3.2.jar"
+  if [ -f "$PROPS" ]; then
+    while IFS='=' read -r key value; do
+      case "$key" in wrapperUrl) wrapperUrl="${value%%[[:space:]]*}"; break ;; esac
+    done <"$PROPS"
+  fi
+  mkdir -p "$(dirname "$WRAPPER_JAR")"
+  echo "Downloading Maven Wrapper..."
+  if command -v curl >/dev/null; then
+    curl -sL -o "$WRAPPER_JAR" "$wrapperUrl" || { rm -f "$WRAPPER_JAR"; exit 1; }
+  elif command -v wget >/dev/null; then
+    wget -q -O "$WRAPPER_JAR" "$wrapperUrl" || { rm -f "$WRAPPER_JAR"; exit 1; }
+  else
+    echo "Need curl or wget to download Maven Wrapper." >&2
+    exit 1
+  fi
+fi
+
+exec "$JAVA_HOME/bin/java" \
+  -classpath "$WRAPPER_JAR" \
+  "-Dmaven.multiModuleProjectDirectory=$BASE_DIR" \
+  org.apache.maven.wrapper.MavenWrapperMain "$@"
